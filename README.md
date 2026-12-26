@@ -20,7 +20,7 @@
 ---
 
 <p align="center">
-  <img src="images/12.jpg" alt="GZ-TOOL 公子工具" width="520" />
+  <img src="Introduction/12.jpg" alt="GZ-TOOL 公子工具" width="520" />
 </p>
 
 ---
@@ -53,27 +53,27 @@
 <table>
   <tr>
     <td align="center" colspan="2">
-      <img src="images/1.jpg" alt="GZ-TOOL 公子工具 v0.11.0 功能总览" width="65%" /><br/>
+      <img src="Introduction/1.jpg" alt="GZ-TOOL 公子工具 v0.11.0 功能总览" width="65%" /><br/>
       <sub><b>全景总览</b> · 双圆盘交互、核心窗口与全模块功能一览</sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
-      <img src="images/2.jpg" alt="核心功能解析 01-05" width="100%" /><br/>
+      <img src="Introduction/2.jpg" alt="核心功能解析 01-05" width="100%" /><br/>
       <sub><b>01–05</b> · 自动吸附摆正 / 智能标注 / 批量打印 / 柜体建模 / 图库与字体修复</sub>
     </td>
     <td align="center" width="50%">
-      <img src="images/3.jpg" alt="功能深度解析 06-10" width="100%" /><br/>
+      <img src="Introduction/3.jpg" alt="功能深度解析 06-10" width="100%" /><br/>
       <sub><b>06–10</b> · 节点放大与旧块重置 / 间隔均布缩放 / 开门线灯带 / 图框排列 / 初始化与输入法</sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
-      <img src="images/4.jpg" alt="高级功能解析 11-15" width="100%" /><br/>
+      <img src="Introduction/4.jpg" alt="高级功能解析 11-15" width="100%" /><br/>
       <sub><b>11–15</b> · 颜色材质调色盘 / 快速对齐与超级填充 / 实体圆角 / 图片内嵌自动图框 / 调试与更新</sub>
     </td>
     <td align="center" width="50%">
-      <img src="images/5.jpg" alt="功能深度解析 16-20" width="100%" /><br/>
+      <img src="Introduction/5.jpg" alt="功能深度解析 16-20" width="100%" /><br/>
       <sub><b>16–20</b> · 自定义线型制作 / 多段线宽 / 房门移门绘制 / 快速定位阵列 / 极速部署与随行呼出</sub>
     </td>
   </tr>
@@ -86,31 +86,31 @@
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="images/6.png" alt="主效率圆盘" width="100%" /><br/>
+      <img src="Introduction/6.png" alt="主效率圆盘" width="100%" /><br/>
       <sub><b>效率圆盘</b> · 光标随行呼出，支持 1–4 圈与 1–6 页滚轮切页</sub>
     </td>
     <td align="center" width="50%">
-      <img src="images/7.png" alt="颜色材质分支圆盘" width="100%" /><br/>
+      <img src="Introduction/7.png" alt="颜色材质分支圆盘" width="100%" /><br/>
       <sub><b>颜色材质分支盘</b> · 独立色球分支展开，支持多页选色与标注覆盖赋色</sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
-      <img src="images/8.png" alt="设置中心与关于页" width="100%" /><br/>
+      <img src="Introduction/8.png" alt="设置中心与关于页" width="100%" /><br/>
       <sub><b>设置中心</b> · 清晰分类导航、圆盘外观定制与版本更新提示</sub>
     </td>
     <td align="center" width="50%">
-      <img src="images/9.png" alt="批量打印窗口" width="100%" /><br/>
+      <img src="Introduction/9.png" alt="批量打印窗口" width="100%" /><br/>
       <sub><b>批量打印</b> · 多图框智能识别、原生打印预览与 PDF 合并书签</sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
-      <img src="images/10.png" alt="公子图库管理" width="100%" /><br/>
+      <img src="Introduction/10.png" alt="公子图库管理" width="100%" /><br/>
       <sub><b>公子图库</b> · 多视图缩略图管理、分类检索与拖拽入图</sub>
     </td>
     <td align="center" width="50%">
-      <img src="images/11.png" alt="安装向导" width="100%" /><br/>
+      <img src="Introduction/11.png" alt="安装向导" width="100%" /><br/>
       <sub><b>安装向导</b> · 自动环境检测、一键安装 / 更新安装与自动加载配置</sub>
     </td>
   </tr>
