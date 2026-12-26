@@ -1,93 +1,150 @@
-<p align="center">
-  <a href="./README.md">简体中文</a> | <b>English</b>
-</p>
+<div align="center">
 
-<p align="center">
-  <img src="Introduction/cover.jpg" alt="GongZi Tool CAD Toolkit" width="520">
-</p>
+# GZ-TOOL (GongZi-Tool) for AutoCAD
 
-<h1 align="center">GongZi-Tool-For-Auto-CAD</h1>
+**An all-in-one radial productivity plugin for AutoCAD 2027 — crafted for interior design, construction drafting, and custom cabinetry workflows.**
 
-<p align="center">
-  <strong>A modern radial-menu productivity toolkit built for AutoCAD 2027</strong>
-</p>
+[![Version](https://img.shields.io/badge/Version-0.11.0-295882?style=flat-square)](https://github.com/FlyGongZi/GongZi-Tool-For-Auto-CAD/releases/latest)
+[![AutoCAD](https://img.shields.io/badge/AutoCAD-2027%20(R26.0%20x64)-0696D7?style=flat-square)](#requirements--installation)
+[![.NET](https://img.shields.io/badge/.NET-10.0%20Desktop%20Runtime-512BD4?style=flat-square)](#requirements--installation)
+[![Platform](https://img.shields.io/badge/OS-Windows%2010%20%2F%2011-0078D6?style=flat-square)](#requirements--installation)
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Version-0.9.12-006963?style=flat-square" alt="Version">
-  <img src="https://img.shields.io/badge/AutoCAD-2027%20(R26.0)-blue?style=flat-square" alt="AutoCAD">
-  <img src="https://img.shields.io/badge/Runtime-.NET%2010%20Desktop-512BD4?style=flat-square" alt=".NET 10">
-  <img src="https://img.shields.io/badge/OS-Windows%2010%20%2F%2011-0078D6?style=flat-square" alt="OS">
-</p>
+[简体中文](README.md) ｜ **English**
 
-> *"Code as ink, drawings as scrolls. May this humble tool help you draft with ease and get home early."*
+[⬇️ Download Latest Release](https://github.com/FlyGongZi/GongZi-Tool-For-Auto-CAD/releases/latest) · [📖 User Manual (CN Markdown)](使用手册.md) · [🌐 User Manual (CN HTML)](公子工具使用手册.html)
+
+> *Code as ink, drawings as scrolls — built to save clicks, ease your workflow, and get you home earlier.*
+
+</div>
 
 ---
 
-## ✨ Preview
-
-### 1. Radial Command Wheel (`Alt+Q` or `GZ` at cursor)
-Supports 1–4 customizable rings, scroll-wheel paging (1–6 pages), drag-and-drop slot arrangement, and dynamic cursor tooltips.
-
 <p align="center">
-  <img src="Introduction/wheel.png" alt="Radial Menu" width="460">
-</p>
-
-### 2. Visual Block Library
-Browse and insert local DWG blocks across drawings with category filtering, multi-view thumbnails (Plan / Elevation / Side / Iso / 3D), drag-and-drop placement, and full dynamic block preservation.
-
-<p align="center">
-  <img src="Introduction/library.png" alt="Block Library" width="720">
-</p>
-
-### 3. Smart Batch Plotting
-Recognizes rectangles, lines, and title blocks automatically. Supports multi-drawing queues, merged PDF export, auto-rotation, native plot preview, and custom margins.
-
-<p align="center">
-  <img src="Introduction/batch-print.png" alt="Batch Print" width="720">
-</p>
-
-### 4. Settings Center
-Manage wheel appearance, hotkeys, virtual preview frame styles, module parameters, and debug logs in one place with instant apply.
-
-<p align="center">
-  <img src="Introduction/settings.png" alt="Settings Center" width="720">
+  <img src="Introduction/12.jpg" alt="GZ-TOOL for AutoCAD" width="520" />
 </p>
 
 ---
 
-## 🛠️ Core Features
+## ✨ Key Highlights
 
-| Module | Highlights |
+* **Cursor-Following Radial Menu**: Summon instantly at the cursor via `Alt+Q` or `GZ`. Supports **1–4 rings** (8 / 12 / 16 / 24 slots) and **1–6 scrollable pages** with drag-and-drop customization for built-in tools and native AutoCAD commands, plus a dedicated **Color & Material** radial sub-disc.
+* **Smart Drafting & 3D Cabinetry**: Features **Auto Attach** (2D edge & 3D face magnetic placement) and **Auto Straighten** (2D/3D axis or reference-edge alignment), alongside specialized tools for **Cabinet Modeling**, **Profiled Door Panels**, **3D Solid Fillet**, **Door Swing Lines**, **Interval Distribute**, and parametric **LED Strips / Hinged Doors / Sliding Doors**.
+* **Batch Plotting & Block Library**: **Batch Print** auto-detects drawing frames and outputs single or merged bookmarked PDFs; **Frame Arrange** & **Auto Frame** streamline sheet layouts; **GongZi Library** manages local DWG blocks with multi-view thumbnails (Plan / Elevation / Side / Iso / 3D), 9-point anchors, drag-to-insert, and dynamic block preservation.
+* **Everyday CAD Pain-Point Solvers**: **Font Conversion** repairs missing SHX/TrueType fonts, missing CJK glyphs, and PDF2CAD private-use garbled characters in one click; **Auto IME Switching** toggles Chinese/English automatically during text and attribute editing; **Init Settings** applies standard linetypes, styles, layers, and OP variables directly to `acadiso.dwt`.
+
+---
+
+## 🧰 Feature Matrix
+
+| Category | Included Tools |
 | :--- | :--- |
-| **Layers** | Unlock/thaw all layers, layer reassign, zoom extents, flatten Z to 0, deep purge (zero-length/empty text/overlaps), custom linetype creator (`.lin` export) |
-| **Dimensions** | Filtered dimension delete, style replacer (dimensions & text), quick dimensioning (cabinet exterior & interior net widths/heights), batch text height/width adjustment |
-| **Plotting** | Batch plotting (merged PDF & multi-DWG queue), title-block grid arrangement & auto-numbering, auto title-block framing, lossless OLE image embedding |
-| **Drafting** | Even spacing (cabinet & standard modes), door swing lines, detail callout enlargement, specified/reference scaling, quick copy-locate, quick align, hatch merge & re-associate, block reset, one-click offset draw, parametric doors & sliding doors, compensated block mirror |
-| **3D Modeling** | Molded cabinet doors (template-based auto-deduction), quick cabinet panel modeling, 3D solid full-edge filleting |
-| **Utilities** | **Local Block Library**, **Custom Command Library** (bind native CAD commands to wheel slots), **Auto IME Switcher** (switches to Chinese when editing text/annotations and back to English afterward) |
-
-> 📖 **Full Documentation**: Check [`公子工具使用手册.html`](./公子工具使用手册.html) (Chinese) in this repository for detailed instructions and hotkeys.
+| **Layer & Library** | Open All Layers · Layer Reassign · Zoom Extents · Flatten Z to 0 · Deep Cleanup · Linetype Maker · Color & Material · Block Library Manager |
+| **Annotation** | Smart Delete Dimensions · Replace Dim / Text Styles · Quick Dimension · Text Height / Width · Polyline Global Width (with Line Conversion) |
+| **Printing & Frames** | Batch Print (PDF Merge & Bookmarks) · Frame Arrange & Sheet Numbering · Auto Frame Template · Embed Image (OLE) |
+| **Drafting Helpers** | Interval Distribute · Door Swing Lines · Detail View Enlarge · Precision Scale · Quick Locate & Array · Quick Align · Super Hatch (Merge / Reassociate) · Block Reset · Block Mirror · Auto Attach · Auto Straighten |
+| **Parametric Drawing** | Draw LED Strip · Draw Hinged Door · Draw Sliding Door *(Planned: Clothes Rod · Shower Enclosure)* |
+| **3D Modeling** | 3D Solid Fillet · Profiled Door Panel · Draw Cabinet |
+| **System & Utilities** | Custom Command Library · Auto IME Switcher · Font Conversion · CAD Init Profile · Categorized Debug Logs · Auto Update Checker · Settings Center |
 
 ---
 
-## 📥 Requirements & Installation
+## 🖼️ Feature Deep Dive
+
+<table>
+  <tr>
+    <td align="center" colspan="2">
+      <img src="Introduction/1.jpg" alt="GZ-TOOL v0.11.0 Overview" width="65%" /><br/>
+      <sub><b>Overview</b> · Dual radial menus, core workspaces, and full module matrix</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="Introduction/2.jpg" alt="Feature Highlights 01-05" width="100%" /><br/>
+      <sub><b>01–05</b> · Auto Attach & Straighten / Smart Dimensioning / Batch Print / 3D Cabinetry / Library & Font Repair</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="Introduction/3.jpg" alt="Function Deep Dive 06-10" width="100%" /><br/>
+      <sub><b>06–10</b> · Detail Enlarge & Block Reset / Distribute & Scale / Swing Lines & Doors / Frame Arrange / Init & Auto IME</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="Introduction/4.jpg" alt="Advanced Capabilities 11-15" width="100%" /><br/>
+      <sub><b>11–15</b> · Color & Material Disc / Quick Align & Hatch / Solid Fillet / Image OLE & Auto Frame / Logs & Auto-Update</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="Introduction/5.jpg" alt="Function Deep Dive 16-20" width="100%" /><br/>
+      <sub><b>16–20</b> · Custom Linetype Maker / Polyline Width / Doors & Sliding Doors / Quick Locate Array / One-Click Setup</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+## 💻 Interface Preview
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="Introduction/6.png" alt="Main Radial Menu" width="100%" /><br/>
+      <sub><b>Radial Menu</b> · Cursor-following disc with 1–4 rings and 1–6 scrollable pages</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="Introduction/7.png" alt="Color & Material Sub-Disc" width="100%" /><br/>
+      <sub><b>Color & Material Disc</b> · Dedicated color-sphere sub-disc with multi-page swatches & dimension overrides</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="Introduction/8.png" alt="Settings Center & About" width="100%" /><br/>
+      <sub><b>Settings Center</b> · Clean categorized preferences, disc theming, and update notifier</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="Introduction/9.png" alt="Batch Print Window" width="100%" /><br/>
+      <sub><b>Batch Print</b> · Multi-frame detection, native plot preview, and merged PDF with bookmarks</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="Introduction/10.png" alt="GongZi Block Library" width="100%" /><br/>
+      <sub><b>GongZi Library</b> · Multi-view DWG thumbnails, folder tree, and drag-and-drop insertion</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="Introduction/11.png" alt="Installer Wizard" width="100%" /><br/>
+      <sub><b>Installer Wizard</b> · Automatic environment check, clean updates, and AutoCAD autoload registration</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+## 📦 Requirements & Installation
 
 ### System Requirements
-* **AutoCAD**: AutoCAD 2027 (R26.0, 64-bit)
+* **Host Application**: AutoCAD 2027 (R26.0, 64-bit)
 * **Runtime**: .NET 10 Desktop Runtime
-* **OS**: Windows 10 (1903+) / Windows 11
+* **Operating System**: Windows 10 (1903 or later) / Windows 11
 
-### Installation
-1. Download the latest installer from the **[Releases](../../releases)** page.
-2. Run the setup wizard, verify the environment check, choose your installation and library folders, and click **Install / Update**.
-3. Restart AutoCAD and press **`Alt+Q`** or type **`GZ`** to summon the radial menu.
-
-<p align="center">
-  <img src="Introduction/installer.png" alt="Installer" width="560">
-</p>
+### Install or Upgrade
+1. Download the latest installer (`公子工具 For Auto CAD_0.11.0.exe`) from [**GitHub Releases**](https://github.com/FlyGongZi/GongZi-Tool-For-Auto-CAD/releases/latest).
+2. **Close AutoCAD**, double-click the installer, and verify that both environment checks pass.
+3. Choose your installation folder and **GongZi Library** directory, then click **Install** (or **Update**, which cleans outdated binaries while keeping your personal preferences and block library intact).
+4. Launch AutoCAD — the plugin loads automatically with trusted paths configured.
 
 ---
 
-## 💬 Feedback
+## ⌨️ Quick Start
 
-Found a bug or have a feature request? Feel free to open an [Issue](../../issues) (attaching the relevant log from **Settings → General → Debug Logs** helps speed up troubleshooting).
+| Shortcut / Command | Description |
+| :--- | :--- |
+| `Alt+Q` or `GZ` | Summon the radial menu at the cursor (`Alt+Q` again to reposition; `Esc` or click outside to dismiss) |
+| `GZ_SETTINGS` | Open the Settings Center |
+| `GZ_SETTINGS_ABOUT` | Open the About page & check for updates |
+| `Tab` / `~` / `+` `-` | Switch modes, alignment axes, scale, or spacing interactively (guided by the floating cursor HUD) |
+
+---
+
+## 📖 Documentation & Feedback
+
+* **Full Manual (Chinese)**: Read [`使用手册.md`](使用手册.md) online, or download [`公子工具使用手册.html`](公子工具使用手册.html) for local browser viewing with clickable TOC navigation.
+* **Bug Reports**: Enable the relevant category under **Settings Center → General → Debug Logs**, reproduce the issue, and attach the `.md` log from `%LocalAppData%\GongZiTool\Logs` when opening an [Issue](https://github.com/FlyGongZi/GongZi-Tool-For-Auto-CAD/issues).
