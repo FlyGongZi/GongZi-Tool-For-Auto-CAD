@@ -1,0 +1,860 @@
+<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>公子工具 使用手册</title><style>html{scroll-padding-top:18px}*{box-sizing:border-box}body{max-width:1050px;margin:auto;padding:28px clamp(15px,4vw,52px) 80px;color:#26343a;font:16px/1.8 system-ui,"Microsoft YaHei",sans-serif}h1,h2,h3{line-height:1.4;color:#173b43}h1{font-size:2.4rem}h2{margin-top:2.4em;border-bottom:2px solid #abc7c4;padding-bottom:.3em}h3{margin-top:1.8em}a{color:#006963;text-underline-offset:3px}table{border-collapse:collapse;width:100%;font-size:.94rem}td,th{border:1px solid #ccd9d8;padding:7px 11px;text-align:left;vertical-align:top}th{background:#edf4f3}table:not(.wrap-col1) th:first-child,table:not(.wrap-col1) td:first-child{white-space:nowrap}code{background:#f1f4f4;padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}pre{overflow:auto}table+p{margin-top:1em}@media(max-width:650px){table{display:block;overflow-x:auto}}ul{list-style-type:disc}ul ul{list-style-type:disc}</style></head><body><main><h1 id="section">公子工具 使用手册</h1>
+<p><strong>版本</strong> 0.11.0　｜　<strong>环境</strong> AutoCAD 2027（R26.0）+ .NET 10 桌面运行时　｜　<strong>系统</strong> Windows 10 1903+ / Windows 11</p>
+<h2 id="section-1">阅读说明</h2>
+<p>界面项用「」，命令、按键与参数用代码体。<code>Alt+Q</code> 呼出圆盘；「单击 ×」指单击圆盘对应图标；「虚拟框设置 · 分类」指「设置中心 → 通用 → 局内 → 虚拟框设置」下对应分类。</p>
+<p><a name="目录"></a></p>
+<h2 id="section-2">目录</h2>
+<table>
+<thead>
+<tr>
+<th><span style="white-space:nowrap">分&#8288;类</span></th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong style="white-space:nowrap">入&#8288;门<br>教&#8288;程</strong></td>
+<td><a href="#%E5%AE%89%E8%A3%85%E5%8A%A0%E8%BD%BD">安装加载</a> ｜ <a href="#%E5%8D%B8%E8%BD%BD%E8%AF%B4%E6%98%8E">卸载说明</a> ｜ <a href="#%E5%91%BC%E5%87%BA%E5%9C%86%E7%9B%98">呼出圆盘</a> ｜ <a href="#%E5%9C%86%E7%9B%98%E5%9F%BA%E6%9C%AC%E6%93%8D%E4%BD%9C">圆盘操作</a> ｜ <a href="#%E6%8F%90%E7%A4%BA%E7%AA%97">提示窗</a> ｜ <a href="#%E5%91%BD%E4%BB%A4%E9%80%9F%E6%9F%A5%E8%A1%A8">命令速查</a></td>
+</tr>
+<tr>
+<td><strong style="white-space:nowrap">图&#8288;层<br>设&#8288;置</strong></td>
+<td><a href="#%E6%89%93%E5%BC%80%E5%9B%BE%E5%B1%82">打开图层</a> ｜ <a href="#%E5%9B%BE%E5%B1%82%E5%BD%92%E7%BD%AE">图层归置</a> ｜ <a href="#%E7%BC%A9%E6%94%BE%E5%85%A8%E5%9B%BE">缩放全图</a> ｜ <a href="#z%E8%BD%B4%E5%BD%92%E9%9B%B6">Z轴归零</a> ｜ <a href="#%E6%B8%85%E7%90%86%E5%9E%83%E5%9C%BE">清理垃圾</a> ｜ <a href="#%E7%BA%BF%E5%9E%8B%E5%88%B6%E4%BD%9C">线型制作</a> ｜ <a href="#%E9%A2%9C%E8%89%B2%E6%9D%90%E8%B4%A8">颜色材质</a> ｜ <a href="#%E5%9B%BE%E5%BA%93%E7%AE%A1%E7%90%86">图库管理</a></td>
+</tr>
+<tr>
+<td><strong style="white-space:nowrap">标&#8288;注<br>设&#8288;置</strong></td>
+<td><a href="#%E5%88%A0%E9%99%A4%E6%A0%87%E6%B3%A8">删除标注</a> ｜ <a href="#%E6%9B%BF%E6%8D%A2%E6%A0%87%E6%B3%A8">替换标注</a> ｜ <a href="#%E5%BF%AB%E9%80%9F%E6%A0%87%E6%B3%A8">快速标注</a> ｜ <a href="#%E6%96%87%E5%AD%97%E5%AE%BD%E5%BA%A6">文字宽度</a> ｜ <a href="#%E5%A4%9A%E6%AE%B5%E7%BA%BF%E5%AE%BD">多段线宽</a></td>
+</tr>
+<tr>
+<td><strong style="white-space:nowrap">打&#8288;印<br>设&#8288;置</strong></td>
+<td><a href="#%E6%89%B9%E9%87%8F%E6%89%93%E5%8D%B0">批量打印</a> ｜ <a href="#%E5%9B%BE%E6%A1%86%E6%8E%92%E5%88%97">图框排列</a> ｜ <a href="#%E8%87%AA%E5%8A%A8%E5%9B%BE%E6%A1%86">自动图框</a> ｜ <a href="#%E5%9B%BE%E7%89%87%E5%86%85%E5%B5%8C">图片内嵌</a></td>
+</tr>
+<tr>
+<td><strong style="white-space:nowrap">绘&#8288;图<br>辅&#8288;助</strong></td>
+<td><a href="#%E9%97%B4%E9%9A%94%E5%9D%87%E5%B8%83">间隔均布</a> ｜ <a href="#%E7%94%BB%E5%BC%80%E9%97%A8%E7%BA%BF">画开门线</a> ｜ <a href="#%E8%8A%82%E7%82%B9%E6%94%BE%E5%A4%A7">节点放大</a> ｜ <a href="#%E6%8C%87%E5%AE%9A%E7%BC%A9%E6%94%BE">指定缩放</a> ｜ <a href="#%E5%BF%AB%E9%80%9F%E5%AE%9A%E4%BD%8D">快速定位</a> ｜ <a href="#%E5%BF%AB%E9%80%9F%E5%AF%B9%E9%BD%90">快速对齐</a> ｜ <a href="#%E5%A1%AB%E5%85%85%E5%85%B3%E8%81%94">填充关联</a> ｜ <a href="#%E6%97%A7%E5%9D%97%E9%87%8D%E7%BD%AE">旧块重置</a> ｜ <a href="#%E5%9B%BE%E5%9D%97%E9%95%9C%E5%83%8F">图块镜像</a> ｜ <a href="#%E8%87%AA%E5%8A%A8%E5%90%B8%E9%99%84">自动吸附</a> ｜ <a href="#%E8%87%AA%E5%8A%A8%E6%91%86%E6%AD%A3">自动摆正</a></td>
+</tr>
+<tr>
+<td>参数绘图</td>
+<td><a href="#%E4%B8%80%E9%94%AE%E7%BB%98%E5%88%B6">一键绘制</a> ｜ <a href="#%E7%BB%98%E5%88%B6%E6%88%BF%E9%97%A8">绘制房门</a> ｜ <a href="#%E7%BB%98%E5%88%B6%E7%A7%BB%E9%97%A8">绘制移门</a></td>
+</tr>
+<tr>
+<td><strong style="white-space:nowrap">三&#8288;维<br>建&#8288;模</strong></td>
+<td><a href="#%E9%80%A0%E5%9E%8B%E9%97%A8%E6%9D%BF">造型门板</a> ｜ <a href="#%E7%BB%98%E5%88%B6%E6%9F%9C%E4%BD%93">绘制柜体</a> ｜ <a href="#%E5%AE%9E%E4%BD%93%E5%9C%86%E8%A7%92">实体圆角</a></td>
+</tr>
+<tr>
+<td><strong style="white-space:nowrap">系&#8288;统<br>通&#8288;用</strong></td>
+<td><a href="#%E6%8C%87%E4%BB%A4%E5%BA%93">指令库</a> ｜ <a href="#%E8%87%AA%E5%8A%A8%E5%88%87%E6%8D%A2%E8%BE%93%E5%85%A5%E6%B3%95">自动切换输入法</a> ｜ <a href="#%E8%B0%83%E8%AF%95%E6%97%A5%E5%BF%97">调试日志</a> ｜ <a href="#%E5%88%9D%E5%A7%8B%E5%8C%96%E8%AE%BE%E7%BD%AE">初始化设置</a> ｜ <a href="#%E8%AE%BE%E7%BD%AE%E4%B8%AD%E5%BF%83">设置中心</a> ｜ <a href="#%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98">常见问题</a></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><a name="入门教程" href="#目录" style="float:right;font-size:0.75rem">返回目录</a></p>
+<h2 id="section-3">入门教程</h2>
+<p><a name="安装加载" href="#目录" style="float:right;font-size:0.75rem">返回目录</a></p>
+<h3 id="section-4">安装加载</h3>
+<ul>
+<li>运行安装程序，确认「环境检测」通过（.NET 10 桌面运行时、AutoCAD 2027）。安装器的提示 / 确认弹窗无标题栏与关闭钮，提示文字前带 G 插件图标，<code>Esc</code> 取消或关闭；次窗口停靠、跟随与拖出滑走规则与插件一致。</li>
+<li>指定「安装位置」与「公子图库位置」，单击「安装」或「更新安装」。</li>
+<li>重启 AutoCAD。</li>
+</ul>
+<p>路径支持父目录，自动创建或复用 <code>GongZiTool</code> 与「公子图库」。更新沿用原路径并先清理旧文件；配置存于 <code>%LocalAppData%\GongZiTool\config.json</code>，图库目录仅写 <code>desktop.ini</code>，变更路径保留原目录。</p>
+<p>安装程序启动时后台比对 GitHub 版本。仅远程版本高于本机时，右上角版本号左侧显示胶囊（绿点 +「有 更 新 版 本 ！！」），单击跳转下载页；断网、超时或已是最新时不显示。</p>
+<p><a name="卸载说明" href="#目录" style="float:right;font-size:0.75rem">返回目录</a></p>
+<h3 id="section-5">卸载说明</h3>
+<ul>
+<li>单击「卸载」→「确认卸载」（默认聚焦「取消」）。</li>
+<li>AutoCAD 运行时可选「关闭并卸载」或「取消」；选择关闭后 20 秒未退出则中止。</li>
+<li>核对结果；被占用文件将于重启后删除。</li>
+</ul>
+<p>卸载清除插件文件及注册项（含旧版 <code>ApplicationPlugins</code> 项），<code>config.json</code> 保留路径供重装复用。</p>
+<p><a name="呼出圆盘" href="#目录" style="float:right;font-size:0.75rem">返回目录</a></p>
+<h3 id="section-6">呼出圆盘</h3>
+<p>按 <code>Alt+Q</code> 或输入 <code>GZ</code> 回车于光标处展开圆盘；再按 <code>Alt+Q</code> 移至当前光标；<code>Esc</code> 或单击空白处关闭。</p>
+<p><a name="圆盘基本操作" href="#目录" style="float:right;font-size:0.75rem">返回目录</a></p>
+<h3 id="section-7">圆盘基本操作</h3>
+<ul>
+<li>拖入功能库工具添加或替换槽位，槽位间拖动交换，右键清空；功能库与指令库列表上滑显顶部渐隐带、底部常驻渐隐带。</li>
+<li>整页清空与重置仅作用于当前页。</li>
+<li>开启「圆盘翻页」后滚轮切页，页数于「设置中心 → 外观 → 圆盘页数」设 1–6；「空白按钮」控制是否允许翻至空白页；单页不翻页。</li>
+<li>单击执行；带 <code>…</code> 项打开窗口；连续单击按序执行。</li>
+<li>支持 1–4 圈（8 / 12 / 16 / 24 槽）；工具名、空槽、弧线与射线可独立开关显示。</li>
+</ul>
+<p><a name="提示窗" href="#目录" style="float:right;font-size:0.75rem">返回目录</a></p>
+<h3 id="section-8">提示窗</h3>
+<p>随光标显示工具名、模式、要求与按键（默认开启），于「设置中心 → 通用 → 局内 → 提示设置」配置开关、方位（左上 / 左下 / 右上 / 右下）、透明度、字色与关键字色。<code>Tab</code> 切换时提示、光标与预览同步。提示 / 警告采用单行胶囊（信息圆标 / 金色三角 + 蓝底白叉关闭钮），确认窗保留「取消 / 确定」；<code>Esc</code> 关闭或取消，<code>Enter</code> 确认，拖动可移动（确认窗拖空白处），滑走可关闭。</p>
+<p>界面控件与右键菜单的 <code>ToolTip</code> 统一采用绿字、圆角 4 的紧凑短句，底纹与边框同圆盘名称浮层；保留简介与限定条件，第二、三行前缀「·」。功能库卡片格式为「功能名 / · 简介 / · 左键拖入槽位」，预览槽位第二行为「· 右键清除或拖入替换」或「· 拖放左侧功能库至此」。圆盘按钮悬停仅按显示设置呈功能名，浮层尺寸统一为 74×24。</p>
+<p><a name="命令速查表" href="#目录" style="float:right;font-size:0.75rem">返回目录</a></p>
+<h3 id="section-9">命令速查表</h3>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GZ</code></td>
+<td>呼出圆盘</td>
+</tr>
+<tr>
+<td><code>GZ_SETTINGS</code></td>
+<td>打开设置中心</td>
+</tr>
+<tr>
+<td><code>GZ_SETTINGS_ABOUT</code></td>
+<td>打开「关于」页</td>
+</tr>
+</tbody>
+</table>
+<p><code>GZ_EXEC</code>、<code>GZ_BATCH_PRINT_*</code>、<code>GZ_LIBRARY_*</code>、<code>GZ_PICK_*</code> 为内部命令；<code>_SELFTEST</code> 后缀用于离线自检。</p>
+<hr />
+<p><a name="图层设置" href="#目录" style="float:right;font-size:0.75rem">返回目录</a></p>
+<h2 id="section-10">图层设置</h2>
+<p><a name="打开图层" href="#目录" style="float:right;font-size:0.75rem">返回目录</a></p>
+<h3 id="section-11">打开图层</h3>
+<p>单击「打开图层」，恢复已关闭、冻结、锁定及视口单独冻结的图层，结果输出至命令行。</p>
+<p><a name="图层归置" href="#目录" style="float:right;font-size:0.75rem">返回目录</a></p>
+<h3 id="section-12">图层归置</h3>
+<p>单击「图层归置」→ 选对象 → 回车 → 指定目标图层或输入名称新建。共享块定义须确认是否同步其余实例。命令行报告归置总数（含嵌套块实体）。</p>
+<p><a name="缩放全图" href="#目录" style="float:right;font-size:0.75rem">返回目录</a></p>
+<h3 id="section-13">缩放全图</h3>
+<p>单击「缩放全图」，执行 <code>_.ZOOM</code> <code>_E</code>。</p>
+<p><a name="z轴归零" href="#目录" style="float:right;font-size:0.75rem">返回目录</a></p>
+<h3 id="z">Z轴归零</h3>
+<p>单击「Z轴归零」→ 选对象 → 回车。对象移至最低点 Z = 0，尺寸不变。</p>
+<p><a name="清理垃圾" href="#目录" style="float:right;font-size:0.75rem">返回目录</a></p>
+<h3 id="section-14">清理垃圾</h3>
+<ul>
+<li>单击「清理垃圾」扫描；勾选清理项，选「整图范围」或「框选范围」。</li>
+<li>变更选项后单击「扫描」刷新，核对后单击「清理所选」。</li>
+</ul>
+<p>清理项：零长度对象、空文字、重合线、超链接、空字典、重复文字（默认关，按位置与内容完全一致判定）。未用资源固定按整份 DWG 扫描；重扫保留勾选。选中项单击「定位」查看对象与预览框，<code>Esc</code> 或回车返回；未引用块不可定位，原因见详情栏。</p>
+<p><a name="线型制作" href="#目录" style="float:right;font-size:0.75rem">返回目录</a></p>
+<h3 id="section-15">线型制作</h3>
+<ul>
+<li>进入「设置中心 → 图层设置 → 线型制作」。</li>
+<li>输入名称（自动加 <code>GZ_</code> 前缀）与说明；载入预设时保留已输名称。</li>
+<li>顶部按钮：吸管（拾取图纸对象线型）、存入库（存至「我的线型库」）、删除（移除选中预设）。</li>
+<li>添加划线、空格、点或文字段，支持复制、删除与调序。</li>
+<li>核对预览并选择输出方式：导出 <code>.lin</code>、加入设置列表、导入当前图纸。</li>
+</ul>
+<p>划线与空格长度须大于 0。文字段支持字体、高度、宽度、前后间距、贴线对齐（底 / 居中 / 顶）与 Y 偏移；禁用英文逗号、双引号及方括号。</p>
+<table>
+<thead>
+<tr>
+<th>输出方式</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>导出 .lin</td>
+<td>生成可供其他图纸加载的线型文件</td>
+</tr>
+<tr>
+<td>加入设置列表</td>
+<td>写入「初始化设置」线型库（<code>initprofile.json</code>）</td>
+</tr>
+<tr>
+<td>导入当前图纸</td>
+<td>写入当前图纸并设为当前线型</td>
+</tr>
+</tbody>
+</table>
+<p>重名自动追加序号；删除库预设不影响已载入图纸的线型。</p>
+<hr />
+<p><a name="颜色材质" href="#目录" style="float:right;font-size:0.75rem">返回目录</a></p>
+<h3 id="section-16">颜色材质</h3>
+<ul>
+<li>单击「颜色材质」隐藏主盘并以该钮为圆心展开分支圆盘（最多 4 圈，8 / 12 / 16 / 24 槽，默认 4 圈 3 页）。</li>
+<li>单击圆心按钮直达「设置中心 → 图层设置 → 颜色材质」。</li>
+<li>空槽显示由外观页「空白按钮」控制；启用「圆盘翻页」支持滚轮切页（1–6 页）；关闭后下次重开回第 1 页。悬停色球放大显名；<code>Esc</code> 逐级退回主盘并关闭。</li>
+<li>悬停名称、空白按钮、轨道弧线、射线、透明度、折射、深度、亮度、填充色与边缘色统一由「设置中心 → 外观」控制。</li>
+<li>单击色球关闭圆盘并进入原生选择（点选、窗选、交叉框选，<code>Shift</code> 减选），原生高亮并实时计数；空格确认、<code>Esc</code> 取消，整批计一次 <code>Undo</code>。</li>
+<li>含标注时仅改所选标注的颜色覆盖，不改标注样式及后续新标注。标注文字始终赋色；「尺寸线」（含箭头）与「尺寸界线」由设置页开关控制（默认关）。混合选择同步赋色，仍计一次 <code>Undo</code>；真彩色赋至标注按最近 ACI 取色并记入日志。</li>
+</ul>
+<p>设置页「设置中心 → 图层设置 → 颜色材质」：预览卡同外观页（四圈），悬停放大 1.15、左键开取色窗、左键拖动换位、右键清空。出厂预设：第 1 页 8 色、第 2 页 20 色、第 3 页 20 色（前两圈满槽）。底部「圆盘翻页」与页码 1–6 与外观页联动；右侧设「圆盘显示」（1–4 圈）、「圆盘翻页」（1–6 页）及「标注赋色」卡片（「尺寸线」「尺寸界线」同行四列、默认关）；「清空」清全槽，「重置」恢复预设并回首页。</p>
+<p>取色窗无标题栏、与主窗等高，拖空白区移动，<code>Esc</code> / 取消 / 确认关闭。切换「原生色板 / 推荐色板」窗体尺寸不变（仅原生色板压低高度容纳「索引」行）；「确认」「取消」等宽；吸管钮 24×24 小圆角。原生色板页于色相上方提供「索引」行（ACI 1–255），滑条与输入实时联动色块、HSV 及当前选择；推荐色板页隐藏索引行。「当前选择」右侧吸管临时隐藏插件窗并激活 CAD，点选图元取显示色（支持随图层，不支持随块），拾取后自动回填。</p>
+<hr />
+<p><a name="图库管理" href="#目录" style="float:right;font-size:0.75rem">返回目录</a></p>
+<h3 id="section-17">图库管理</h3>
+<p>浏览、录入及插入本地 DWG。窗口跨图纸常驻，操作作用于当前图纸。</p>
+<p><strong>插入选项</strong>：「设置中心 → 图层设置 → 图库管理」配置基点、旋转步长、Z 轴定位及实例命名。重命名（自动追加唯一后缀如 <code>_G01</code>）与同图关联默认开启；关闭重命名时沿用原块名并强制开启同图关联。</p>
+<p><a name="浏览与插入" href="#目录" style="float:right;font-size:0.75rem">返回目录</a></p>
+<h4 id="section-18">浏览与插入</h4>
+<ul>
+<li>分类树选目录（父目录含子目录）；单击视图切缩略图，双击放大（滚轮缩放，单击或 <code>Esc</code> 关闭）。</li>
+<li>超屏底部渐隐，上滑后顶底同显渐隐带（各高 100，透明度连续过渡）。</li>
+<li>双击卡片空白区、单击插入钮或直接拖放卡片 / 放大预览至图纸插入。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单击</td>
+<td>放置图块；继续定点可连续插入</td>
+</tr>
+<tr>
+<td><code>Tab</code></td>
+<td>切换九宫格插入基点</td>
+</tr>
+<tr>
+<td><code>+</code> / <code>-</code></td>
+<td>绕预览框中心旋转（<code>+</code> 逆时针）</td>
+</tr>
+<tr>
+<td><code>1</code> / <code>2</code></td>
+<td>沿 X / Y 镜像；再按恢复</td>
+</tr>
+<tr>
+<td><code>3</code></td>
+<td>沿 Z 轴翻面（须开启 Z 轴定位）</td>
+</tr>
+<tr>
+<td><code>~</code></td>
+<td>指定参照点并输入 X、Y（开启 Z 轴定位时含 Z）</td>
+</tr>
+<tr>
+<td><code>Esc</code></td>
+<td>取消插入</td>
+</tr>
+</tbody>
+</table>
+<p>坐标支持负值，空输入按 <code>0</code> 处理并立即定位。依次按 <code>1</code>、<code>2</code> 等效旋转 180°。镜像保留块定义与动态参数。</p>
+<p><a name="录入" href="#目录" style="float:right;font-size:0.75rem">返回目录</a></p>
+<h4 id="section-19">录入</h4>
+<ul>
+<li>单击左上角「录图库」，选择「公子图库」分类。</li>
+<li>填写块名、卡片名、视图及可选规格、尺寸、参数。</li>
+<li>单击「检索更正」，核对编号后并入已有卡片或新建卡片。</li>
+</ul>
+<p>命名格式为 <code>GZ_名称_编号_视图.dwg</code>，编号全库唯一且优先补缺号；并入限当前分类及子目录；卡片名不含编号，参数卡独立保存。规格存于 <code>公子图库\缩略图\卡片规格.md</code>，配套 <code>卡片规格.html</code> 可浏览器查阅；复制「公子图库」目录即可迁移。</p>
+<p><a name="修改删除与刷新" href="#目录" style="float:right;font-size:0.75rem">返回目录</a></p>
+<h4 id="section-20">修改、删除与刷新</h4>
+<ul>
+<li>右键「修改」调整分类、名称、编号、视图或缩略图（改分类同步迁移文件与规格）；右键「刷新」按当前参数重建缩略图。</li>
+<li>右键视图选「删除」删单视图；选中整卡或批量选中（<code>Ctrl</code> 加选、<code>Shift</code> 连选）后单击「删除」批量移除（优先进回收站，否则永久删除）。</li>
+<li>右键分类树支持新建子目录与打开目录；子目录支持重命名与删除。</li>
+<li>锁定块禁止修改文件名、视图及配件名；搜索支持名称与分类；多选时禁用分类、搜索及插入设置。</li>
+</ul>
+<p><a name="命名与缩略图" href="#目录" style="float:right;font-size:0.75rem">返回目录</a></p>
+<h4 id="section-21">命名与缩略图</h4>
+<ul>
+<li>缩略图存于 <code>公子图库\缩略图</code>，配置路径「设置中心 → 图库 → 缩略图」。</li>
+<li>支持打印样式、透明度、线宽显示、矢量 / 光栅 DPI 与屏幕优化；线宽可随对象或统一指定，打印样式表固定线宽优先。</li>
+<li>参数仅作用于出图副本；动态块入库保留基点、参数与夹点。</li>
+</ul>
+<hr />
+<p><a name="标注设置" href="#目录" style="float:right;font-size:0.75rem">返回目录</a></p>
+<h2 id="section-22">标注设置</h2>
+<p><a name="删除标注" href="#目录" style="float:right;font-size:0.75rem">返回目录</a></p>
+<h3 id="section-23">删除标注</h3>
+<ul>
+<li>单击「删除标注」，两点连续框选，空格执行删除。</li>
+<li><code>1</code> 文字、<code>2</code> 标注与引线、<code>3</code> 填充、<code>4</code> 特殊尺寸（按键切换启停，可多选，默认仅 <code>2</code>）。</li>
+<li>仅开启类别绘制虚框（标注框数字段，块框内部文字）；<code>Shift</code> 单击减选。关闭类不计数、不显框、不删除，重开恢复。</li>
+</ul>
+<p>命令行单行显示 <code>[GZ-Tool] 删除标注 （1/2/3/4 切换删除样式） ： &lt;选择对象&gt;，已选 N 个</code>；提示卡第二行仅列启用类别。开启 <code>4</code> 后于「设置中心 → 标注设置 → 删除标注」填 <code>/</code> 分隔毫米值（如 <code>16/18/25</code>）筛选尺寸。</p>
+<p><a name="替换标注" href="#目录" style="float:right;font-size:0.75rem">返回目录</a></p>
+<h3 id="section-24">替换标注</h3>
+<ul>
+<li>单击「替换标注」：已设目标样式则直接框选，否则跳转设置页。</li>
+<li>目标样式于「设置中心 → 标注设置 → 删除标注」右侧列表选取或图中拾取（右键拾取钮清空）。</li>
+<li>「原始样式」留空处理全部可替换对象，指定时须异于目标样式；框选后按已选对象实时识别显示（<code>，</code> 分隔）。</li>
+<li>两点框选，默认替换标注，<code>Tab</code> 切「标注 / 文字」，空格执行并报告结果。</li>
+</ul>
+<p>命令行单行显示 <code>[GZ-Tool] 替换标注 （Tab 切换替换标注 标注/文字） ： &lt;选择对象 · 标注&gt;，已选 N 个</code>。已选对象标虚框，<code>Shift</code> 减选；仅设一种样式时，<code>Tab</code> 切至未设类别自动跳转设置页。</p>
+<p>支持尺寸标注、传统引线、单行 / 多行文字（含块及嵌套块；共享块同步更新）。尺寸按目标样式更新并清覆盖、保留手输文字；文字替换保持字高不变。样式配置限本次会话有效。</p>
+<p><a name="快速标注" href="#目录" style="float:right;font-size:0.75rem">返回目录</a></p>
+<h3 id="section-25">快速标注</h3>
+<p><strong>启动与选取</strong></p>
+<ul>
+<li>单击「快速标注」，<code>Tab</code> 切单侧 / 多侧；多侧下 <code>~</code> 切外观立面 / 内部结构。</li>
+<li>选同平面直线或多段线（不含图块），空格预览，<code>Esc</code> 取消。</li>
+<li>单侧：移光标选侧并单击放首层预览；多侧：外观立面标外廓，内部结构加标外侧尺寸与内侧净宽、净高。</li>
+</ul>
+<p><strong>调整与落图</strong></p>
+<ul>
+<li><code>1</code> 参照：选尺寸列、平行参照线及放置侧。</li>
+<li><code>2</code> 换层（单侧）：指定基点，借虚拟线定位相邻分隔线。</li>
+<li><code>3</code> 合并：点选或框选同列相邻分段实时预览（点选以首段为基准，框选取最右或最下段）；可并入板厚；点合并结果一次拆回原段。</li>
+<li>按当前步骤键退出、按他键切换；空格落图，<code>Esc</code> 取消。</li>
+</ul>
+<p><strong>参数</strong>：「设置中心 → 标注设置 → 快速标注」设首层 / 层间距、奇偶排布、总尺寸位置、净宽 / 净高距离（默认 <code>100</code>）、去重、尺寸过滤及移动 / 引线避让（二者互斥）。</p>
+<p><a name="文字宽度" href="#目录" style="float:right;font-size:0.75rem">返回目录</a></p>
+<h3 id="section-26">文字宽度</h3>
+<ul>
+<li>单击「文字宽度」，<code>Tab</code> 切「高度 / 宽度」（默认高度）。</li>
+<li>两点连续框选，空格结束；<code>1</code> 文字、<code>2</code> 标注切换启停（默认仅 <code>1</code>，关闭类不可选不显框）。</li>
+<li>已选标虚框（文字按实际字形边界，与文本框对正无关；标注框数字段；块仅框内含可改文字）；<code>Shift</code> 减选。</li>
+<li>空格进「指定」输入字高或宽度因子（<code>1</code> 为原宽），提示卡实时更新。</li>
+<li>「指定」页 <code>Tab</code> 进「参照·两点」，<code>~</code> 切「两点 / 选线」，两点或空格确认，<code>Tab</code> 返回。</li>
+</ul>
+<p>命令行单行显示 <code>[GZ-Tool] 选择文字/属性 （[Tab] 切换 高度/宽度） ： &lt;选择对象 · 高度&gt;，已选 N 个</code>。两点模式显矩形虚拟框（「虚拟框设置 · 标注设置」），取点期间关正交。</p>
+<p>多行文字先按不自动换行重算宽再调框至刚好容纳（防拆行），保留手动换行；分栏多行文字按比例调栏宽，不改派生排版宽。固定字高样式以样式为准；多行文字用 <code>\W</code> 调宽。非分栏写入失败重试，仍失败按原属性重建（句柄变更后字段与超链接须重绑，明细见日志）。</p>
+<hr />
+<p><a name="多段线宽" href="#目录" style="float:right;font-size:0.75rem">返回目录</a></p>
+<h3 id="section-27">多段线宽</h3>
+<ul>
+<li>单击「多段线宽」，<code>MOVE</code> 式原生选择（点选、窗选、交叉框选，<code>Shift</code> 减选），支持夹点预选直接进入。</li>
+<li>第一屏：<code>Tab</code> 切「是否转换：是 / 否」（默认「是」），空格确认，<code>Esc</code> 取消；选择期隐藏光标动态输入框，命令行单行提示。</li>
+<li>「是」时将所选直线（<code>LINE</code>）转为继承原图层、颜色、线型、线型比例、线宽、透明度与厚度的多段线并一并改宽；「否」仅改多段线。</li>
+<li>第二屏输入「全局宽度」（默认取首条多段线现宽，缺省 <code>3</code>），按键实时显示；空格确认，<code>Esc</code> 取消。</li>
+<li>支持 <code>LWPOLYLINE</code> 与二维 <code>POLYLINE</code>；三维多段线等不可改宽项跳过。命令行汇总修改、转换与跳过数。</li>
+</ul>
+<hr />
+<p><a name="打印设置" href="#目录" style="float:right;font-size:0.75rem">返回目录</a></p>
+<h2 id="section-28">打印设置</h2>
+<p><a name="批量打印" href="#目录" style="float:right;font-size:0.75rem">返回目录</a></p>
+<h3 id="section-29">批量打印</h3>
+<ul>
+<li>单击「批量打印」，选图框识别方式（矩形、直线、图块或「兼容所有模式」）。</li>
+<li>「框选图纸」添加、「＋ 图纸」追加、「清空图纸」重选；支持添加单份 DWG 或文件夹（可选含子目录）。</li>
+<li>配置纸张、比例、打印样式（<code>.ctb</code>）与留白；可编辑任务名、纸张、比例及顺序。</li>
+<li>预览校验后，选择输出 PDF（指定目录）或发送至打印机。</li>
+</ul>
+<p>图框识别支持限定图层、最外层、空框（同步控制图框排列是否排除空白矩形）、最小尺寸与 A0–A4；留白可选任意、不留白、2%、5%、10%。预览为原生预览（含线宽、样式、纸型与比例）；预览外部 DWG 时临时打开并自动切回。</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>规则</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span style="white-space:nowrap">合&#8288;并&#8288;&nbsp;&#8288;P&#8288;D&#8288;F</span></td>
+<td>单图队列合并为单份，关闭则按图框分份；多图队列按设置合并或按 DWG 分份；页序与书签同列表</td>
+</tr>
+<tr>
+<td><span style="white-space:nowrap">同&#8288;名&#8288;文&#8288;件</span></td>
+<td>另选文件名；确认仍同名则保留原文件并标记未交付项</td>
+</tr>
+<tr>
+<td>画质</td>
+<td>屏幕优化、矢量 DPI、光栅 DPI 同时作用于预览与输出</td>
+</tr>
+<tr>
+<td>含图层</td>
+<td>预览与打印临时开启已关闭图层，冻结保持，结束恢复</td>
+</tr>
+<tr>
+<td><span style="white-space:nowrap">自&#8288;动&#8288;适&#8288;配</span></td>
+<td>超纸型时匹配最接近纸型缩印并标尺寸与比例；原尺寸出图须换大纸或调比例</td>
+</tr>
+</tbody>
+</table>
+<p><a name="图框排列" href="#目录" style="float:right;font-size:0.75rem">返回目录</a></p>
+<h3 id="section-30">图框排列</h3>
+<ul>
+<li>单击「图框排列」，按打印设置规则连续框选目标图框；<code>Tab</code> 切「排列 / 图号排序」。</li>
+<li>排列：输入每行数量并指定基点（回车沿用已存数；未定基点以首框原位起排）。</li>
+<li>图号排序：框选图号区域，输入首框图号。</li>
+<li>框选仅限待排图框及所属图元，排除无关图框与辅助图形；执行前核对已选数。</li>
+<li>图号可按配置生成；排列或归属校验失败整体回滚；未判定归属对象留原位并命令行提示。</li>
+</ul>
+<p><strong>图框预览</strong>：「设置中心 → 通用 → 局内 → 虚拟框设置 → 打印设置」统一配置批量打印、图框排列与自动图框的预览样式及序号。</p>
+<p><strong>自定义图号</strong>：启用「图号与辅助框」可设辅助框、递增值、命名规则、文字样式、颜色与留白；辅助框绘于 <code>GZ_FRAME_GUIDE</code>，不参与排版识别。</p>
+<p><a name="自动图框" href="#目录" style="float:right;font-size:0.75rem">返回目录</a></p>
+<h3 id="section-31">自动图框</h3>
+<ul>
+<li>首次使用按 <code>2</code> 或于设置中心单击「拾取模板」，指定图框块与视口范围。</li>
+<li>单击「自动图框」，按 <code>1</code> 依次指定各内容两对角点，空格或回车批量套用。</li>
+</ul>
+<p>边距不足时增大边距或开启智能选择；视口过小时写入前中止。临时模板按图纸独立保存（另存仍有效），关闭图纸或 AutoCAD 失效，导出设置不含模板。「图框模板」右侧放大镜定位模板，右键拾取钮清除。</p>
+<p>定位显示双虚拟框：外框标序号 1（图框），内框无编号（视口），重合画单框；空格、回车或 <code>Esc</code> 返回设置中心「图框模板」页，单击不退出。</p>
+<p><a name="图片内嵌" href="#目录" style="float:right;font-size:0.75rem">返回目录</a></p>
+<h3 id="section-32">图片内嵌</h3>
+<p>单击「图片内嵌」→ 选图片 → 选缩放方式（按范围等比 / 固定宽度 / 固定高度）→ 指定左下角插入点。以 OLE 对象写入 DWG；尺寸异常或失败时自动清除本次对象并提示。</p>
+<hr />
+<p><a name="绘图辅助" href="#目录" style="float:right;font-size:0.75rem">返回目录</a></p>
+<h2 id="section-33">绘图辅助</h2>
+<p><a name="间隔均布" href="#目录" style="float:right;font-size:0.75rem">返回目录</a></p>
+<h3 id="section-34">间隔均布</h3>
+<ul>
+<li>默认柜体模式；<code>Ctrl+1</code> 柜体、<code>Ctrl+2</code> 常规（预览前可切，切换清空选择）。</li>
+<li>柜体模式：<code>Tab</code> 切智能识别 / 选择矩形 / 选对角点；确认范围后输数量，数量阶段 <code>~</code> 切当前 UCS 的 <code>X/Y</code> 轴（默认 <code>Y</code>）。</li>
+<li>常规模式：单击增删对象，空格结束，依次指定路径起终点、对象对齐点与目标参照点。</li>
+<li>输入数量预览，<code>+</code> / <code>-</code> 调数量；指定余量模式下单击间隙定余量位；空格确认，<code>Esc</code> 取消。</li>
+<li>柜体分隔支持矩形、平行线与单行线；常规模式沿路径复制对象组。</li>
+</ul>
+<p><strong>参数</strong>：「设置中心 → 绘图辅助 → 间隔均布」设板厚、分隔线样式、间距取整与余量分布（单行线不占板厚）。</p>
+<p><a name="画开门线" href="#目录" style="float:right;font-size:0.75rem">返回目录</a></p>
+<h3 id="section-35">画开门线</h3>
+<ul>
+<li>单击「画开门线」，移入闭合矩形单击（智能识别）或 <code>Tab</code> 手动定两对角点。</li>
+<li>无分割线直接预览单开门（默认左开）；有分割线点选或框选后空格预览，<code>~</code> 改单开门并立即预览。</li>
+<li><code>Tab</code> 切开启方向：单开门四档（左开 → 右开 → 上翻 → 下翻）；有分割线三档，竖线为左开（左右交替）→ 上翻（全列上）→ 下翻（全列下），横线为下翻（上下交替，首下翻次上翻）→ 左开（全行左）→ 右开（全行右）。</li>
+<li>单击门板单独反转方向（左右 / 上下互转），再点还原；空格或回车生成，<code>Esc</code> 取消；单开门预览中 <code>~</code> 返回重选分割线。</li>
+</ul>
+<p><a name="节点放大" href="#目录" style="float:right;font-size:0.75rem">返回目录</a></p>
+<h3 id="section-36">节点放大</h3>
+<ul>
+<li>单击「节点放大」，两点框选（左→右全含，右→左交叉）；首点即显虚拟框（无原生橡皮线与白框），框选及范围取点期间关正交（F8）。</li>
+<li>框选后对象外套紧贴轮廓的虚拟框（「虚拟框设置 · 辅助绘图」）。</li>
+<li>指定放大范围两角点（虚拟框随动），左键或回车确认；移光标单击放置放大图。</li>
+<li>放置时 <code>~</code> 开启「修改比例」，原生输入框键入倍数（初始 <code>2</code>），预览实时更新；开启期禁用左键落位，空格、回车或 <code>~</code> 确认；未开启时数字字母不进命令行。</li>
+</ul>
+<p>命令行全程单行显示 <code>[GZ-Tool] 节点放大 （~ 切换 修改比例）:&lt;当前步骤&gt;</code>。源边框、裁剪边框、引线与标注样式可于设置中心配置。</p>
+<p><a name="指定缩放" href="#目录" style="float:right;font-size:0.75rem">返回目录</a></p>
+<h3 id="section-37">指定缩放</h3>
+<ul>
+<li>单击「指定缩放」，选对象，选方式（回车默认「比例」）：
+<ul>
+<li>「比例」：指定基点与倍数（基点回车默认对象中心）。</li>
+<li>「指定」：输入目标长 X、宽 Y（三维加 Z）；二维单动态块具原生拉伸参数时按参数调整。</li>
+<li>「参照」：指定参照对象或矩形，<code>Tab</code> 切「选对角点 / 智能识别 / 选择对象」；开启「连续缩放」可连续落图，空格结束并报次数。</li>
+</ul>
+</li>
+<li>指定与参照方式实时预览，确认落图，<code>Esc</code> 取消。</li>
+</ul>
+<p>满足原生参数条件的动态块保留动态属性拉伸，其余按几何范围缩放；异常时提示并保留原对象。「设置中心 → 绘图辅助 → 快速缩放」设连续缩放与复制 / 移动（互斥）。</p>
+<p><a name="快速定位" href="#目录" style="float:right;font-size:0.75rem">返回目录</a></p>
+<h3 id="section-38">快速定位</h3>
+<ul>
+<li>单击「快速定位」，框选对象，空格或回车结束。</li>
+<li>原生输入框键入份数（<code>1</code>–<code>99</code>），副本与提示卡实时更新；<code>Tab</code> 切「复制 / 移动」，空格确认（禁用左键）。</li>
+<li>指定对象基点与参照基点（副本随动）。</li>
+<li>依次输入偏移 X、Y（启用 Z 轴定位含 Z），逐项空格确认，图形与提示卡实时跟随；末项确认落图，<code>Esc</code> 取消。</li>
+</ul>
+<p>5 份以内全部显示原生图 + 虚拟框；超 5 份仅首三份与末两份显原生图，中间仅留虚拟框。超 500 对象或含不可克隆图元按提示完成；标注开关见「设置中心 → 绘图辅助 → 快速定位」。</p>
+<p><a name="快速对齐" href="#目录" style="float:right;font-size:0.75rem">返回目录</a></p>
+<h3 id="section-39">快速对齐</h3>
+<p><code>MOVE</code> 式原生选择（点选、框选、<code>Shift</code> 减选），<code>Tab</code> 轮换对齐方式（顶 / 底 / 左 / 右 / 居中 / 正中），空格确认 → 预览并单击参照对象确认，<code>Esc</code> 取消。参照阶段方式只读。居中 / 正中可在空白处指定两角点定范围。支持线性与对齐标注；多行文字按实际字形边界对齐（与文本框对正无关）。</p>
+<p><a name="填充关联" href="#目录" style="float:right;font-size:0.75rem">返回目录</a></p>
+<h3 id="section-40">填充关联</h3>
+<ul>
+<li>单击「填充关联」，选填充回车；<code>1</code> 合并、<code>2</code> 重新关联（回车默认合并）。</li>
+<li>遇重复边或内部共享边确认删除（默认「是」）。</li>
+</ul>
+<p>重新关联支持闭合多段线或整圈重合边界。合并限同平面填充，面域并集失败时尝试合并边界环，任一项无法并入则整批回滚。共享边删除仅限同标高、全覆盖的直线或直线段多段线，异标高或含弧段保留。</p>
+<p><a name="旧块重置" href="#目录" style="float:right;font-size:0.75rem">返回目录</a></p>
+<h3 id="section-41">旧块重置</h3>
+<ul>
+<li>单击「旧块重置」选图块，编辑名称后缀或随机生成 12 位字母数字后缀。</li>
+<li>普通块支持九宫格选原点（默认居中）或拾取定点。</li>
+<li>单击「检索更正」（改名须重检），显示「名称可用」后单击「确定」，核对中心偏移及长高变化。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>普通块</th>
+<th>动态块</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>改名</td>
+<td>支持</td>
+<td>改母体名，同母体实例同步更新</td>
+</tr>
+<tr>
+<td>原点</td>
+<td>选方位或拾取</td>
+<td>只读，显示块基点</td>
+</tr>
+<tr>
+<td>同步旧块</td>
+<td>关则复制新定义，开则改原定义名</td>
+<td>直接改母体名</td>
+</tr>
+<tr>
+<td>参数、夹点、拉伸状态</td>
+<td>—</td>
+<td>保留</td>
+</tr>
+</tbody>
+</table>
+<p>固定前缀 <code>GZ_</code>：<code>GongZi_立面图</code> / <code>GZ_立面图</code> 归一为 <code>GZ_立面图</code>，<code>GZLIB_GZ_A-01_001_平</code> 归一为 <code>GZ_A-01_001_平</code>。动态块需单独调整时，应另存为独立块或 <code>EXPLODE</code> 后修改。</p>
+<p><a name="图块镜像" href="#目录" style="float:right;font-size:0.75rem">返回目录</a></p>
+<h3 id="section-42">图块镜像</h3>
+<p>单击「图块镜像」→ 选对象 → 空格确认 → 指定镜像轴两点（实时预览）生成副本，保留原对象。「设置中心 → 绘图辅助 → 图块镜像」设四向标注补偿（默认 <code>0</code>，正外负内）。文字保可读方向，标注按补偿调整；阵列块及需保动态动作的动态块不支持补偿镜像。</p>
+<p><a name="自动吸附" href="#目录" style="float:right;font-size:0.75rem">返回目录</a></p>
+<h3 id="section-43">自动吸附</h3>
+<ul>
+<li>单击「自动吸附」→ 选择对象（CAD 原生选择：点选 / 窗选 / 交叉 / <code>Shift</code> 减选），<code>Tab</code> 切换复制 / 移动（默认复制），<code>空格</code> 确认。</li>
+<li>放置对象：对象包围框跟随鼠标（预览复用快速定位的临时副本 + 虚拟框，原对象不动）。参考对象按「模糊距离」取离光标最近的可见对象（屏幕拾取框 + 10 像素折算，带 30% 滞回，鼠标在相邻对象间轻晃不闪烁），并为参考对象显示虚拟线预览：线性对象沿本身高亮、其他对象套虚拟包围框；预览子体的颜色 / 粗细 / 线型取设置里的「<strong>对象</strong>」样式，不再发白。</li>
+<li><strong>复杂图纸（图块 / 填充）</strong>：光标靠近图块时会把块内图元展开后逐个参与识别（递归到嵌套块，深度上限 8，动态块按当前状态展开；跳过外部参照、属性定义与关闭图层），块内的直线、多段线、三维实体都能单独被识别为参考对象；<strong>填充（HATCH）不参与识别</strong>（快照和块内展开都不再收集填充，整柜 / 整墙轮廓填充不会再成为参照线）。<strong>整体大图块不展开</strong>：块本身判为整体大图、或展开后叶子超过 64 个（整柜 / 整张平面图一类的复杂大图块）时整块跳过，不把内部上百条线拆成参照线；两条线距离相同（重合 / 近平行）时保持当前参照，不会来回跳；若同距中有明显更小的原对象则优先小对象。</li>
+<li><strong>识别最近的线，不识别整体大图</strong>：按<strong>拆分前的原对象包围盒</strong>（多段线整条外包框、图块整块外包框）判断，宽、高同时占当前视图 3/4 以上，或同时占整张图纸范围 3/4 以上的对象（整张图的外框、大填充、块兜底框）不参与识别——缩放到很小视图时同样过滤大图，不受缩放影响；图纸范围只统计有实际几何的图元（文字 / 标注等只给包围框的兜底项不计），避免长文字把图框占比摊薄；多段线图框拆成单段后仍按整条外包框判断，不会被当作最近参照。只识别有真实线段 / 曲线折线的对象；填充（HATCH）与纯包围框对象（文字、无法展开的块兜底等）不再作为参照，也不再套矩形预览。参照对象预览沿其实际几何折线高亮（多段线 / 曲线按本身），不再只套一个整体包围框。</li>
+<li><strong>尺寸标注按实际线段识别</strong>：尺寸标注（尺寸线 / 尺寸界线）按标注匿名块内的实际线段单独参与识别与高亮，不再把整个标注的包围框当成一个参照对象；大尺寸标注不会在放大视图后抢走最近识别。</li>
+<li><strong>矩形 / 多段线按段单独识别</strong>：矩形与多段线在识别阶段拆成一段一条参考线（矩形 = 四条边各自独立），鼠标靠近哪条边就只识别并高亮那一段，不再把整个矩形 / 整条多段线当成一个对象；块内的多段线同样按段拆分。</li>
+<li><strong>识别性能</strong>：直线 / 多段线在快照阶段即算好每段采样点，识别时直接按折线算距离（不再每帧访问数据库）；顶层曲线按需采样一次后缓存；三维实体先用包围盒距离 / 射线粗筛，同一帧内目标面命中结果复用缓存，鼠标移动不再卡顿。</li>
+<li>视图旋转：放置过程中 <code>Shift + 中键</code> 旋转视图后仍可继续吸附——光标射线方向、视图范围与模糊容差会实时随当前视图刷新。</li>
+<li>二维吸附：竖向线条 / 细高对象吸附上、下时锁定中心对齐其 X 轴中心（不再跟鼠标轻晃）；横向对象吸附上、下时跟随鼠标左右移动按捕捉点放置（不一定在中心）；左 / 右方向与 <code>Tab</code> 循环（上 / 下 / 左 / 右）照旧。</li>
+<li>对象捕捉：放置阶段<strong>保留 CAD 对象捕捉</strong>，光标取捕捉后的点（想放到中心 / 端点 / 中点时直接捕捉）；模糊识别与 30% 滞回继续保留，不会晃。</li>
+<li>三维吸附：光标指向三维实体时，按<strong>未捕捉光标射线</strong>与该实体各个真实面的边界求交，命中最靠近相机的面（当前面仍命中时保持，不在面之间跳），用虚拟线沿该面边界环高亮；落点取射线与面的交点，不被边线捕捉带偏。预览线为带固定宽度的平面多段线，粗细与「虚拟框设置 · 辅助绘图」设定一致（三维下不再只由打印线宽决定）。</li>
+<li><strong>样式区分</strong>：二维参照对象线（线性对象 / 多段线 / 曲线 / 填充边界 / 包围框）用设置里「虚拟框设置 · 辅助绘图 · <strong>对象</strong>」的颜色 / 粗细 / 线型；三维参照面（母体）的虚拟框用同处「<strong>参照</strong>」的颜色 / 粗细 / 线型，和预览子体的对象色分开显示。</li>
+<li><strong>极小尺寸预览</strong>：参照虚拟线、三维参照面框与跟随虚拟框的粗细会自动收窄——实际宽度取「设置粗细 / 对象短边 6% / 视图高度 1.2%」三者最小（视图缩放后实时重算），对象只有几毫米时不再糊成一块；设置里的粗细值本身不变。</li>
+<li>三维放置：以<strong>源对象的底面</strong>（包围盒最低面）为底面贴合参照面，先旋转把源对象立到该面上，再用 <code>+</code> / <code>-</code> 以参照面为 XY 平面、绕面法向自转（底面保持不动，<code>+</code> / <code>-</code> 步幅取「图库管理 · 旋转步幅」），间距沿面法向偏移。参照对象是三维实体时浮层只显示「放置对象 / 当前间距 / ~ 开启修改间距 / + / - 旋转 / 左键 / 空格 确认，Esc 取消」，<code>Tab</code> 不再切换方向；二维与三维参照互相切换时自转角归零。</li>
+<li><code>~</code> 进入「确定间距」：输入对象与目标之间的间隙（默认 <code>0</code>），浮层与预览随输入实时刷新，空格确认回到放置。</li>
+<li>左键或空格确认落位（复制 / 移动），<code>Esc</code> 取消。</li>
+<li>设置中心没有「自动吸附」二级菜单（该功能无专属参数）；命令行只在开始、输入间距与结束时写行，其余原地覆写。</li>
+</ul>
+<p><a name="自动摆正" href="#目录" style="float:right;font-size:0.75rem">返回目录</a></p>
+<h3 id="section-44">自动摆正</h3>
+<ul>
+<li>单击「自动摆正」→ 选择要摆正的图元 / 图块（CAD 原生选择，矩形拾取框，<code>空格</code> 确认）。</li>
+<li>进入「选择要旋转的边」：鼠标为<strong>矩形拾取框</strong>（不是十字光标），移到所选对象的任意一条边线上，出现该边的<strong>预览线</strong>与对象的<strong>旋转预览</strong>；浮层显示「当前参照」与「旋转方向」（<strong>默认顺时针</strong>，未调整时不会自动跳到逆时针）。<code>Tab</code> 在 <strong><code>X</code> / <code>Y</code> / <code>Z</code> / <code>选定参照</code></strong> 分支间循环（<strong>二维对象没有 <code>Z</code> 分支</strong>，只有 <code>X</code> / <code>Y</code> / <code>选定参照</code> 三项；三维实体才带 <code>Z</code>），<code>~</code> 在<strong>顺时针 / 逆时针</strong>之间切换旋转方向。选边阶段自动<strong>关闭对象捕捉</strong>（命令结束后恢复原 OSMODE），不再被端点 / 最近点吸走光标。</li>
+<li>「选定参照」分两段（互不冲突）：第一段浮层提示「· 选择对齐边」，点选要旋转的对齐边；随后进入第二段「· 选择参照边」，再点选一条已有的边作为<strong>参照边</strong>（不能与对齐边是同一条），对象按「对齐边转到与参照边平行」旋转；悬停候选参照边实时预览，重新点选对齐边会清空参照边回到第一段。</li>
+<li><strong>颜色区分</strong>：旋转预览的对象使用「设置中心 → 虚拟框设置 → 辅助绘图 → 对象」的颜色 / 粗细 / 线型；选中的对齐边 / 参照边（参照线）使用同一处新增的「<strong>参照</strong>」参数（线型 / 颜色 / 粗细，默认 <code>#38BDF8</code>、粗细 <code>2</code>），两者不再混用。预览对象 / 参照线仍为带固定宽度的平面多段线，随边所在平面摆放；边线带滞回，相邻边之间晃动时不来回跳。</li>
+<li><strong>预览包围框</strong>：二维旋转（绕 Z）时，虚拟框按旋转<strong>后的最终几何</strong>重算轴对齐包围盒（框随最终结果走，不再把原包围框一起转成斜框）；三维倾斜旋转仍按变换后的平面画框。</li>
+<li>多段线 / 图块内图元按鼠标所在的那一段边线算一条边，只高亮被点中的那一段；块内图元递归展开（深度上限 8），圆弧、圆、椭圆、样条及三维实体边线也可拾取。</li>
+<li>左键点一下锁定当前边（预览保持），按 <code>空格</code> 确认落图；也可以不点、直接悬停后按 <code>空格</code> 确认。<code>Esc</code> 取消。</li>
+<li><strong>极小尺寸</strong>：高亮边线与虚拟框的粗细同样按「设置粗细 / 对象短边 6% / 视图高度 1.2%」自动收窄，明细对象不再糊线；滚动缩放视图后实时重算。</li>
+<li>旋转中心为所选对象原<strong>包围盒中心</strong>（预览与最终落图都绕原对象包裹框中心旋转）；二维时把该边摆成水平（X）或竖直（Y），三维时按当前旋转方向（默认顺时针）把该边转到参照轴方向，适用于图元、图块与三维实体。整批一个事务，可一次 <code>Undo</code>。</li>
+<li>三维摆正时对象预览框在三维空间内原地更新（法向与顶点随旋转改写，不逐帧重建），预览稳定不晃；框线同样为带固定宽度的平面多段线。</li>
+</ul>
+
+<hr />
+
+<p><a name="参数绘图" href="#目录" style="float:right;font-size:0.75rem">返回目录</a></p>
+<h2 id="section-45">参数绘图</h2>
+<p>「绘制衣通」和「绘制淋浴」在功能库与参数绘图侧栏中保留为开发中占位，点击会提示功能开发中，当前不能执行。</p>
+
+<p><a name="一键绘制" href="#目录" style="float:right;font-size:0.75rem">返回目录</a></p>
+<h3 id="section-46">一键绘制</h3>
+<p>「设置中心 → 参数绘图 → 绘制灯带」调参数 → 单击「绘制灯带」（功能只有这一项，无总开关）→ <code>Tab</code> 切「两点 / 选线」并指定 → 单击偏移侧（可连续）→ 空格或回车结束，<code>Esc</code> 取消本轮。缺线型时以 <code>Continuous</code> 替代并命令行提示。</p>
+<p><a name="绘制房门" href="#目录" style="float:right;font-size:0.75rem">返回目录</a></p>
+<h3 id="section-47">绘制房门</h3>
+<p>单击「绘制房门」→ 指定门洞两对角点 → 核对预览（<code>Tab</code> 镜像）→ 空格生成门扇、开启弧线与门套，<code>Esc</code> 取消。缺线型自动由 <code>acad.lin</code> / <code>acadiso.lin</code> 加载；与移门共用「虚拟框设置 · 参数绘图」。</p>
+<p><a name="绘制移门" href="#目录" style="float:right;font-size:0.75rem">返回目录</a></p>
+<h3 id="section-48">绘制移门</h3>
+<ul>
+<li>单击「绘制移门」，定洞口两对角点核对宽深，移光标单击定室内方向。</li>
+<li><code>+</code> / <code>-</code> 调开合度（步进 20%，范围 0–100%）；空格生成，<code>Esc</code> 取消。</li>
+</ul>
+<p>扇数按洞宽自动判定（2–6 扇），单扇净宽上限 1000 mm；过宽或深度 &lt; 90 mm 中止，单扇净宽 &lt; 650 mm 提示复核。同轨首尾相接，跨轨搭接 40 mm；四扇按「内、外、外、内」排布。「设置中心 → 参数绘图 → 绘制移门」配置构件 / 玻璃线型、颜色、线宽、图层、初始开合度与分组；组块名 <code>GZ_S_Door_{宽}_{深}_{两位序号}</code>，重名递增。</p>
+
+<hr />
+<p><a name="三维建模" href="#目录" style="float:right;font-size:0.75rem">返回目录</a></p>
+<h2 id="section-49">三维建模</h2>
+<p><a name="造型门板" href="#目录" style="float:right;font-size:0.75rem">返回目录</a></p>
+<h3 id="section-50">造型门板</h3>
+<ul>
+<li>于「设置中心 → 三维建模 → 绘制柜体」的「造型门板」卡片配置「门板模板」（单一连通三维实体）及横、竖断线（按当前图纸保存）。</li>
+<li>设最小长宽（默认 <code>0 mm</code>，不限）与上下 / 左右扣尺（默认总量 <code>2 mm</code>，两端均分）。</li>
+<li>单击「造型门板」，<code>Tab</code> 切智能识别 / 选择矩形 / 选对角点，连续选取并预览；<code>~</code> 切扣尺，空格生成，<code>Esc</code> 退出（保留定位矩形）。</li>
+</ul>
+<p>扣尺后尺寸须满足最小值，造型平段须保留有效长度；无效定位框跳过并报告原因。</p>
+<p><a name="绘制柜体" href="#目录" style="float:right;font-size:0.75rem">返回目录</a></p>
+<h3 id="section-51">绘制柜体</h3>
+<ul>
+<li><code>Ctrl+1~5</code> 切侧顶底板、背板、中竖板、层板、门板；<code>Tab</code> 切智能识别 / 选择矩形 / 选对角点。</li>
+<li>连续选定位框并预览，空格确认后输尺寸：侧顶底板输深度，背板 / 门板输厚度，中竖板 / 层板输柜体深度及前移。</li>
+<li>输入期 <code>+</code> 改深度 / 厚度，<code>-</code> 改前移，门板 <code>~</code> 切扣尺。中竖板 / 层板实际深度 = 柜体深度 − 前移 − 前端缩进。</li>
+<li>空格落图结束，<code>Esc</code> 退出；落图前切换板件清空选择。</li>
+</ul>
+<p>尺寸输入实时显于动态提示框；深度、厚度按图纸单位，前端缩进与扣尺按毫米设置。</p>
+<p><a name="实体圆角" href="#目录" style="float:right;font-size:0.75rem">返回目录</a></p>
+<h3 id="section-52">实体圆角</h3>
+<p>单击「实体圆角」→ 选三维实体 → <code>1</code> 自动识别锐边 / <code>2</code> 手动选边（回车默认自动）→ 输入半径（默认 <code>2</code>）→ 手动模式选边回车完成。</p>
+<hr />
+<p><a name="系统通用" href="#目录" style="float:right;font-size:0.75rem">返回目录</a></p>
+<h2 id="section-53">系统通用</h2>
+<p><a name="指令库" href="#目录" style="float:right;font-size:0.75rem">返回目录</a></p>
+<h3 id="section-54">指令库</h3>
+<p>将 AutoCAD 命令配置为圆盘工具。内置：直线、多线段、矩形、云线、圆、圆弧、折断线、文字、拉伸面、复制、镜像、偏移、删除、缩放、填充、修剪、旋转、阵列、块、移动。</p>
+<ul>
+<li>进入「设置中心 → 工具 → 指令库」，单击「添加」（右键可选「添加」或「重置」；重置仅清自定义项）。</li>
+<li>输入中文名、英文命令或别名从候选选取（指令栏只读），选图标或「自动匹配」后添加并拖入槽位。</li>
+<li>图标下拉与当前图标库同步：功能库、指令库与通用按钮图标（含最新交付的自动吸附 / 自动摆正 / 初始设置 / 用户常用 / 用户保存 / 警告等）均自动可选，下拉显示名与功能库一致（如「线型制作」「图框排列」）；仅去掉应用标志、空态插画与同图别名。</li>
+<li>内置项不可改删；自定义项右键支持原地改名与移除。</li>
+</ul>
+<p>候选依赖可读 CAD 命令目录，不可用时仅显内置候选。「拉伸面」调用 <code>SOLIDEDIT</code> 面拉伸；「折断线」调用 <code>BREAKLINE</code>（别名 <code>BRI</code>）。</p>
+<p><a name="自动切换输入法" href="#目录" style="float:right;font-size:0.75rem">返回目录</a></p>
+<h3 id="section-55">自动切换输入法</h3>
+<p>受控命令进入编辑时切中文，退出编辑框恢复英文；于「设置中心 → 外观 → 自动切换输入法」开总开关并勾选命令（即时保存）。仅接管受控框，尊重手动切换；<code>TEXT</code> 弹出及焦点切换时重检；属性块各属性值独立响应，单次切换生效；快速 / 多重引线初始关键字步（如 <code>[设置(S)]</code>）保英文，进正文切中文。排查请开「输入法」日志。</p>
+<table>
+<thead>
+<tr>
+<th>分组</th>
+<th>命令</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>文字</td>
+<td><code>TEXT</code>、<code>MTEXT</code>、<code>DDEDIT</code>、<code>MTEDIT</code></td>
+</tr>
+<tr>
+<td>标注与表格</td>
+<td><code>MLEADER</code>、<code>QLEADER</code>、<code>TOLERANCE</code>、<code>TABLE</code>、<code>FIELD</code></td>
+</tr>
+<tr>
+<td>属性与特性</td>
+<td><code>ATTDEF</code>、<code>ATTEDIT</code>、<code>EATTEDIT</code>、<code>BATTMAN</code>、<code>PROPERTIES</code></td>
+</tr>
+</tbody>
+</table>
+<p><a name="调试日志" href="#目录" style="float:right;font-size:0.75rem">返回目录</a></p>
+<h3 id="section-56">调试日志</h3>
+<p>于「设置中心 → 通用 → 调试日志」开总开关并勾选类别（关总开关保留勾选），通过「工具缓存」执行「打开目录」或「清除日志」。反馈问题请附日志、步骤及命令名。</p>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>文件</th>
+<th>记录内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>系统通用</td>
+<td><code>系统通用.md</code></td>
+<td>设置中心、初始化设置、输入法、启动加载、字体转换</td>
+</tr>
+<tr>
+<td>图层设置</td>
+<td><code>图层设置.md</code></td>
+<td>图层归置、线型、清理垃圾、缩放全图、Z 轴归零、颜色材质</td>
+</tr>
+<tr>
+<td>标注设置</td>
+<td><code>标注设置.md</code></td>
+<td>删除与替换标注、快速标注、文字宽高、多段线宽</td>
+</tr>
+<tr>
+<td>打印设置</td>
+<td><code>打印设置.md</code></td>
+<td>批量打印、图框、PDF 输出</td>
+</tr>
+<tr>
+<td>辅助绘图</td>
+<td><code>辅助绘图.md</code></td>
+<td>均布、缩放定位对齐、填充关联、旧块、图块镜像、节点放大与预览</td>
+</tr>
+<tr>
+<td>参数绘图</td>
+<td><code>参数绘图.md</code></td>
+<td>绘制灯带、衣通、房门、移门、淋浴</td>
+</tr>
+<tr>
+<td>三维建模</td>
+<td><code>三维建模.md</code></td>
+<td>造型门板、绘制柜体、实体圆角</td>
+</tr>
+</tbody>
+</table>
+<p>日志存于 <code>%LocalAppData%\GongZiTool\Logs</code>，写入时重建超 7 天或大于 2 MB 文件；「清除日志」删 <code>.md</code>、<code>.log</code> 及旧版缓存日志，跳过占用文件。</p>
+<p><a name="初始化设置" href="#目录" style="float:right;font-size:0.75rem">返回目录</a></p>
+<h3 id="section-57">初始化设置</h3>
+<p>入口「设置中心 → 通用 → 设置」，提供新装 CAD 一键初始化方案库。</p>
+<ul>
+<li>含线型库、标注样式、文字样式、图层四列表卡（空表显占位插画）及 OP 设置卡。</li>
+<li>支持 <code>Ctrl</code> 加减选与 <code>Shift</code> 连选，单列表互斥选中，点空白清空；列表顶底带渐隐带。</li>
+<li>右键菜单：「读取图纸」「刷新」「拾取」（CAD 拾取对象）「重命名」（单选行内改）「删除」（支持批量）。</li>
+<li>OP 卡：「读取当前 CAD 的 OP 设置」采集当前系统变量，「读取用户常用设置」载入快照；布尔项用「否 / 是」下拉，「显示 · 主题」用主题下拉。</li>
+<li>右下操作：「保存当前为用户常用」存快照；「恢复」重置本页为出厂值（保留用户快照，不动 CAD 样板与当前图）；「应用到CAD」写入检测到的 <code>acadiso.dwt</code>（自动 <code>.bak</code> 备份）并应用 OP 变量，新建图纸生效、当前图不变，失败列出明细。</li>
+<li>方案存于 <code>%LocalAppData%\GongZiTool\initprofile.json</code>，线型节独立于「我的线型库」，可由「线型制作」单击「加入设置列表」写入。</li>
+</ul>
+<hr />
+<p><a name="设置中心" href="#目录" style="float:right;font-size:0.75rem">返回目录</a></p>
+<h3 id="section-58">设置中心</h3>
+<p><a name="界面与导航" href="#目录" style="float:right;font-size:0.75rem">返回目录</a></p>
+<h4 id="section-59">界面与导航</h4>
+<p>单击「设置」、按热键或输入 <code>GZ_SETTINGS</code> 打开；左侧切分类，「工具」页拖放配置槽位；修改即时生效，版本号见底栏。</p>
+<p>出厂默认参数（内嵌 <code>Settings/GZToolConfig.defaults.json</code>）：圆盘槽位默认使用三页布局（页 1 功能库常用项、页 2 参数绘图与清理项、页 3 指令库 20 项），虚拟框「参数绘图」默认颜色为绿色 <code>#22C55E</code>；安装路径 / 版本 / 输出目录等机器字段不写死，由程序自动识别。</p>
+<table>
+<thead>
+<tr>
+<th>分类</th>
+<th>设置内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>外观</td>
+<td>圆盘质感、亮度、透明度、配色、呼出热键、<a href="#%E8%87%AA%E5%8A%A8%E5%88%87%E6%8D%A2%E8%BE%93%E5%85%A5%E6%B3%95">自动切换输入法</a></td>
+</tr>
+<tr>
+<td>通用</td>
+<td>设置（初始化方案）、系统、局内、热键、配置导入导出、缓存、调试日志、版本更新、字体转换</td>
+</tr>
+<tr>
+<td>工具</td>
+<td>圆盘槽位、指令库</td>
+</tr>
+<tr>
+<td><span style="white-space:nowrap">图&#8288;层&#8288;设&#8288;置</span></td>
+<td>图层归置、打开图层、线型制作、颜色材质、图库管理</td>
+</tr>
+<tr>
+<td><span style="white-space:nowrap">标&#8288;注&#8288;设&#8288;置</span></td>
+<td>删除与替换标注、快速标注排布、过滤与避让、多段线宽说明</td>
+</tr>
+<tr>
+<td><span style="white-space:nowrap">打&#8288;印&#8288;设&#8288;置</span></td>
+<td>图框、纸张、样式、留白、PDF 与日志</td>
+</tr>
+<tr>
+<td><span style="white-space:nowrap">绘&#8288;图&#8288;辅&#8288;助</span></td>
+<td>间隔均布、画开门线、节点放大、指定缩放、快速定位、快速对齐、填充关联、旧块重置、图块镜像</td>
+</tr>
+<tr>
+<td>参数绘图</td>
+<td>绘制灯带、绘制房门、绘制移门</td>
+</tr>
+<tr>
+<td><span style="white-space:nowrap">三&#8288;维&#8288;建&#8288;模</span></td>
+<td>造型门板模板、最小尺寸与扣尺；柜体前端缩进与门板扣尺；实体圆角半径</td>
+</tr>
+<tr>
+<td>关于</td>
+<td>版本信息、新版本提示</td>
+</tr>
+</tbody>
+</table>
+<p><strong>版本更新</strong>：「通用 → 系统」底部卡片，含「自动检查更新」开关与三态钮（常态「检查更新」、检测中「检查中…」禁用、发现新版「下载更新」跳转下载）；下方居中提示：正在检查新版本（灰）、发现新版本 vX（绿）、已是最新版本（v本机）（绿）、检查失败（红）。自动检查于 CAD 空闲时每 12 小时至多执行一次并缓存至下次启动；手动触发立即实时检测。</p>
+<p>版本号逐段比对，仅远程严格高于本机时判定新版。发现新版时「关于」页标题下及安装程序右上角均显胶囊（绿点 + G-E-8 书法字「有 更 新 版 本 ！！」，40% 半透明黑底、小圆角），单击打开下载页。</p>
+<p><strong>字体转换</strong>：「通用 → 系统」右列卡片，修复缺失字体致文字显问号。提供透明底「一键转换」（整图及本地块定义）与「框选转换」（所选对象及关联样式、块）。按支持路径探测默认 SHX（西文 <code>romans/gbenor/simplex/txt.shx</code>、大字体 <code>hztxt/gbcbig/china/hzdx.shx</code>）；每次执行在调试日志「系统通用.md → 字体转换」留下对象类型分布、每个文字样式的字体与判定、文本字符样本、TrueType 缺字形检查，转不动时先看日志，修复缺失 SHX、空大字体及缺失 TrueType（转默认 SHX）；另会把 PDF 转换器（PDF2CAD）给每个字符加 <code>0x100000</code> 后落进增补私有区的假乱码字符还原为真实字符（如 <code>U+100052 → R</code>，日志记「私有区字符」样本），增补平面字符按码点核对字形；清除多行 / 单行文字、标注、多重引线、块属性内嵌 <code>\f...;</code> 覆盖，跳过含动态字段对象；锁定图层临时解锁并还原，整批计一次 <code>Undo</code>，输出命令行并弹窗摘要。区别于「替换文字」（换对象引用样式），本功能修复样式表及内嵌覆盖，可先转换再统一样式。</p>
+<p><strong>次窗口位置</strong>：设置中心「赞赏作者」「添加指令」、初始化提示窗、取色窗、图库录入 / 修改 / 分类 / 视图导入 / 文本输入 / 缩略图预览及批量打印编辑窗等次窗口，开启默认停靠所属主窗右侧、顶边对齐留 3 px 间隙（按 DWM 可见外框计，透明窗按实际内容边界计）；右缘空间不足改排左侧。主窗移动时跟随，手动移位后主窗再移动即归位；取色窗与主窗等高。支持自由拖动；松手时若高出主窗顶边 10 px 以上，或拖回贴近主窗（纵向重叠过半且水平间隙 ≤ 1 px），自动滑出淡出并关闭（确认窗等同取消）。</p>
+<p><a name="局内设置" href="#目录" style="float:right;font-size:0.75rem">返回目录</a></p>
+<h4 id="section-60">局内设置</h4>
+<table>
+<thead>
+<tr>
+<th>设置卡片</th>
+<th>参数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>提示设置</td>
+<td>开关、位置、透明度、文字色与关键字色</td>
+</tr>
+<tr>
+<td>其他窗口设置</td>
+<td>失焦 / 拖动透明度（10%–75%，默认 60%）</td>
+</tr>
+<tr>
+<td>虚拟框设置</td>
+<td>线型、颜色、粗细（按功能分类配置）</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>分类</th>
+<th>适用功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>图层设置</td>
+<td>图库插入、清理定位</td>
+</tr>
+<tr>
+<td>标注设置</td>
+<td>删除标注、替换标注、快速标注、文字宽度</td>
+</tr>
+<tr>
+<td>打印设置</td>
+<td>批量打印、图框排列、自动图框</td>
+</tr>
+<tr>
+<td>辅助绘图</td>
+<td>间隔均布、节点放大、快速定位、指定缩放、快速对齐、画开门线、图块镜像等预览（三组样式：虚拟框 / 对象 / 参照，其中「参照」为自动摆正选中的对齐边 / 参照线）</td>
+</tr>
+<tr>
+<td>参数绘图</td>
+<td>绘制房门、绘制移门门洞框</td>
+</tr>
+<tr>
+<td>三维建模</td>
+<td>造型门板、绘制柜体的定位框与辅助线</td>
+</tr>
+</tbody>
+</table>
+<p>粗细为多段线全局宽度（mm），<code>0</code> 为细线；缺线型按 <code>Continuous</code> 显示。常规均布的线、圆弧与圆按等效多段线预览，原对象不变。</p>
+<p><a name="选颜色" href="#目录" style="float:right;font-size:0.75rem">返回目录</a></p>
+<h4 id="section-61">选颜色</h4>
+<ul>
+<li>单击色块查看当前颜色与 <code>#RRGGBB</code> 色值。</li>
+<li>于推荐色板（64 色）或 CAD 原生色板（45 索引色 + 9 纯色）选取。</li>
+<li>调节色相、饱和度、亮度，输入数值回车生效；单击「使用此颜色」应用，<code>Esc</code> 取消。</li>
+</ul>
+<p><strong>复制与粘贴</strong>：右键源色块「复制」，右键目标色块「粘贴」（仅本次会话有效）。</p>
+<p><a name="常见问题" href="#目录" style="float:right;font-size:0.75rem">返回目录</a></p>
+<h3 id="section-62">常见问题</h3>
+<table>
+<thead>
+<tr>
+<th>现象</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>提示是否加载 <code>GongZiTool.dll</code></td>
+<td>核对 <code>TRUSTEDPATHS</code>；安装程序已写入信任路径，需信子目录于路径后加 <code>\...</code></td>
+</tr>
+<tr>
+<td>安装后无法调用插件</td>
+<td>确认 AutoCAD 2027 与 .NET 10 桌面运行时，重启后输入 <code>GZ</code></td>
+</tr>
+<tr>
+<td>圆盘按钮无响应</td>
+<td>确认槽位已绑定工具并查看命令行提示</td>
+</tr>
+<tr>
+<td>安装提示文件占用</td>
+<td>关闭 AutoCAD 后重装</td>
+</tr>
+<tr>
+<td>恢复图库路径</td>
+<td>于设置中心重设；静默安装未传参时沿用原路径</td>
+</tr>
+<tr>
+<td>连续单击两个工具</td>
+<td>按序执行；单独空格或回车重复上一工具</td>
+</tr>
+<tr>
+<td>多图纸打印窗口消失</td>
+<td>跨图处理期间隐藏；来源图关闭或 5 分钟未启动绘图命令则中止并恢复原布局</td>
+</tr>
+<tr>
+<td>残留 <code>GZ_TOOL_TMP_DOOR_...</code> 图层</td>
+<td>开门线预览临时层；异常退出后下次加载自动清理（按前缀与 32 位编号规则）</td>
+</tr>
+<tr>
+<td>含文字线型显实线</td>
+<td>确认线型已加载；从「线型制作」导入或导出 <code>.lin</code> 后加载</td>
+</tr>
+<tr>
+<td>自动切输入法仍英文</td>
+<td>确认命令已勾选；<code>TEXT</code> 须待编辑框出现后再输入</td>
+</tr>
+<tr>
+<td>「检查更新」提示失败</td>
+<td>断网、代理异常或 GitHub 不可达；稍后重试，不影响使用</td>
+</tr>
+<tr>
+<td>提示最新但 GitHub 有新版</td>
+<td>版本号逐段比对，严格更高方判新版；发布页刚更新请稍候重试</td>
+</tr>
+<tr>
+<td>安装程序右上角无新版胶囊</td>
+<td>仅 GitHub 版本高于本机时显示；已是最新或检测失败不显示</td>
+</tr>
+<tr>
+<td>打开外部图纸文字显问号</td>
+<td>「设置中心 → 通用 → 系统 → 字体转换」用「一键转换」；局部处理用「框选转换」</td>
+</tr>
+<tr>
+<td>新装 CAD 统一线型 / 样式 / 图层 / OP</td>
+<td>「设置中心 → 通用 → 设置」配置后点「应用到CAD」；写入 <code>acadiso.dwt</code>，新图生效、当前图不变</td>
+</tr>
+<tr>
+<td>多段线改全局宽度无效</td>
+<td>确认非三维多段线；于「多段线宽」第二屏输宽度空格确认，查命令行修改与跳过数</td>
+</tr>
+</tbody>
+</table>
+</main></body></html>
